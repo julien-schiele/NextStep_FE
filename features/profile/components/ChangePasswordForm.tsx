@@ -35,11 +35,10 @@ export function ChangePasswordForm() {
                 old_password: data.old_password,
                 new_password: data.new_password
             })
+            setSuccess(true);
         } catch (e) {
             toast.error((e as Error).message, { position: "bottom-center" });
         }
-
-        setSuccess(true);
     };
 
     return (

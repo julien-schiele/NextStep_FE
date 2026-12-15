@@ -11,10 +11,22 @@ export function extractErrorMessage(data: unknown): string {
         if (typeof obj.detail === "string") return obj.detail;
         if (typeof obj.message === "string") return obj.message;
         if (typeof obj.error === "string") return obj.error;
-        return JSON.stringify(data);
+
+        // DRF validation errors: {"field": ["msg"], "non_field_errors": ["msg"], "nested": {"sub": ["msg"]}}
+        // Field names are API keys (not translated), so only the already-translated messages are shown.
+        const messages = collectMessages(obj);
+        if (messages.length > 0) return messages.join(" ");
     }
 
     return "Une erreur est survenue";
+}
+
+
+function collectMessages(value: unknown): string[] {
+    if (typeof value === "string") return [value];
+    if (Array.isArray(value)) return value.flatMap(collectMessages);
+    if (value && typeof value === "object") return Object.values(value).flatMap(collectMessages);
+    return [];
 }
 
 
