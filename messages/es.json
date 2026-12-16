@@ -61,7 +61,9 @@
         "focus": "Enfoque",
         "level": "Nivel de dificultad",
         "focus_axes": "Ejes de enfoque",
-        "day": "{count, plural, one {día} other {días}}"
+        "day": "{count, plural, one {día} other {días}}",
+        "ai_badge": "IA",
+        "ai_badge_title": "Generado para ti por el coach IA"
     },
     "ProgramDetailPage": {
         "program_difficulty": "Dificultad del programa",

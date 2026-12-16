@@ -61,7 +61,9 @@
         "focus": "Focus",
         "level": "Difficulty level",
         "focus_axes": "Focus axes",
-        "day": "{count, plural, one {day} other {days}}"
+        "day": "{count, plural, one {day} other {days}}",
+        "ai_badge": "AI",
+        "ai_badge_title": "Generated for you by the AI Coach"
     },
     "ProgramDetailPage": {
         "program_difficulty": "Program difficulty",
