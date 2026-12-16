@@ -115,6 +115,77 @@
                 "GLOBAL_DAILY_CAP_REACHED": "El coach IA ha alcanzado su límite diario. Vuelve más tarde.",
                 "USER_QUOTA_EXCEEDED": "Has usado tu cuota de IA de las últimas 24 horas."
             }
+        },
+        "form": {
+            "title": "Tu solicitud al coach",
+            "subtitle": "Dile al coach lo que quieres: crea un programa con los ejercicios del catálogo de NextStep.",
+            "goal": "Objetivo",
+            "level": "Nivel",
+            "sessions_per_week": "Sesiones por semana",
+            "sessions_per_week_option": "{count, plural, one {# sesión por semana} other {# sesiones por semana}}",
+            "weeks": "Duración",
+            "weeks_option": "{count, plural, one {# semana} other {# semanas}}",
+            "notes": "Notas y limitaciones (opcional)",
+            "notes_placeholder": "p. ej. 30 minutos máx., rodillas sensibles",
+            "notes_too_long": "200 caracteres como máximo.",
+            "equipment": "No necesitas equipamiento: todos los ejercicios son con el peso corporal (un rocódromo solo para objetivos de escalada).",
+            "submit": "Generar mi programa",
+            "generating": "Generando…",
+            "generating_hint": "El coach está preparando tu programa, puede tardar hasta 30 segundos."
+        },
+        "errors": {
+            "USER_QUOTA_EXCEEDED": {
+                "title": "Cuota diaria de IA alcanzada",
+                "hint": "Tu cuota se libera progresivamente en 24 horas: la tarjeta indica cuándo. Tus programas guardados siguen disponibles."
+            },
+            "GLOBAL_DAILY_CAP_REACHED": {
+                "title": "El coach IA está saturado hoy",
+                "hint": "Este límite lo comparten todos los usuarios para mantener el servicio gratuito. Vuelve más tarde."
+            },
+            "THROTTLED": {
+                "title": "Demasiadas solicitudes seguidas",
+                "hint": "Espera un momento antes de volver a generar."
+            },
+            "AI_DISABLED": {
+                "title": "Coach IA no disponible",
+                "hint": "El servicio está desactivado temporalmente. Inténtalo más tarde."
+            },
+            "NOT_ENOUGH_EXERCISES": {
+                "title": "No hay suficientes ejercicios para esta elección",
+                "hint": "Prueba con otro objetivo u otro nivel."
+            },
+            "AI_INVALID_OUTPUT": {
+                "title": "El programa generado fue rechazado",
+                "hint": "No superó nuestros controles de seguridad. Inténtalo de nuevo; este intento cuenta en tu cuota."
+            },
+            "AI_OUTPUT_TRUNCATED": {
+                "title": "El programa era demasiado largo",
+                "hint": "Elige menos sesiones por semana o menos semanas."
+            },
+            "AI_PROVIDER_ERROR": {
+                "title": "El servicio de IA no respondió",
+                "hint": "Inténtalo de nuevo en un momento; este intento no cuenta como generación."
+            },
+            "PROMPT_TOO_LARGE": {
+                "title": "Solicitud demasiado larga",
+                "hint": "Acorta tus notas."
+            },
+            "unknown": {
+                "title": "Se ha producido un error",
+                "hint": "Comprueba tu conexión e inténtalo de nuevo."
+            }
+        },
+        "preview": {
+            "ai_badge": "Generado por IA",
+            "tokens": "{count, plural, one {# token} other {# tokens}}",
+            "tokens_detail": "{prompt} tokens de solicitud + {completion} tokens de respuesta",
+            "rationale": "La explicación del coach",
+            "summary": "{sessions, plural, one {# sesión} other {# sesiones}} por semana durante {weeks, plural, one {# semana} other {# semanas}}, es decir {total, plural, one {# sesión} other {# sesiones}} en total. Los valores aumentan semana tras semana.",
+            "save": "Guardar en mis programas",
+            "saving": "Guardando…",
+            "saved": "Programa guardado",
+            "draft_hint": "Aún no guardado: esta vista previa se conserva 24 horas.",
+            "expired": "Esta vista previa ha caducado: genera un nuevo programa."
         }
     },
     "TrainingPage": {

@@ -3,14 +3,18 @@ import { fetchFromServer } from "@/lib/api/server";
 import { protectedPage } from "@/lib/auth/server";
 import { Stack } from "@/components/layout/Stack";
 import { H1, P } from "@/components/ui/text";
-import { AiQuotaCard } from "@/features/ai-coach/components/AiQuotaCard";
+import { AiCoachClient } from "@/features/ai-coach/components/AiCoachClient";
 import { AIQuotaType } from "@/types/api/ai";
+import { ProgramFiltersType } from "@/types/api/programs";
 
 
 async function AiCoachPage() {
     const t = await getTranslations("AiCoachPage");
 
-    // The widget still renders (with an "unavailable" message) if the quota can't be read.
+    // Translated goal / level / focus axis labels, as on the program list.
+    const filters = await fetchFromServer<ProgramFiltersType>("/programs/filters");
+
+    // The quota widget still renders (with an "unavailable" message) if the quota can't be read.
     let quota: AIQuotaType | null = null;
     try {
         quota = await fetchFromServer<AIQuotaType>("/ai/quota/", "GET");
@@ -26,7 +30,7 @@ async function AiCoachPage() {
                     <P className="text-base">{t("subtitle")}</P>
                 </div>
 
-                <AiQuotaCard initialQuota={quota} />
+                <AiCoachClient initialQuota={quota} filters={filters} />
             </Stack>
         </section>
     );

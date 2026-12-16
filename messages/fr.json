@@ -115,6 +115,77 @@
                 "GLOBAL_DAILY_CAP_REACHED": "Le coach IA a atteint sa limite du jour. Revenez plus tard.",
                 "USER_QUOTA_EXCEEDED": "Vous avez utilisé votre quota IA des dernières 24 heures."
             }
+        },
+        "form": {
+            "title": "Votre demande au coach",
+            "subtitle": "Dites au coach ce que vous voulez : il construit un programme avec les exercices du catalogue NextStep.",
+            "goal": "Objectif",
+            "level": "Niveau",
+            "sessions_per_week": "Séances par semaine",
+            "sessions_per_week_option": "{count, plural, one {# séance par semaine} other {# séances par semaine}}",
+            "weeks": "Durée",
+            "weeks_option": "{count, plural, one {# semaine} other {# semaines}}",
+            "notes": "Notes et contraintes (facultatif)",
+            "notes_placeholder": "ex. 30 minutes max, genoux sensibles",
+            "notes_too_long": "200 caractères maximum.",
+            "equipment": "Aucun équipement nécessaire : tous les exercices se font au poids du corps (une salle d'escalade seulement pour les objectifs escalade).",
+            "submit": "Générer mon programme",
+            "generating": "Génération en cours…",
+            "generating_hint": "Le coach prépare votre programme, cela peut prendre jusqu'à 30 secondes."
+        },
+        "errors": {
+            "USER_QUOTA_EXCEEDED": {
+                "title": "Quota IA du jour atteint",
+                "hint": "Votre quota se libère progressivement sur 24 heures : la carte indique quand. Vos programmes enregistrés restent disponibles."
+            },
+            "GLOBAL_DAILY_CAP_REACHED": {
+                "title": "Le coach IA est saturé aujourd'hui",
+                "hint": "Cette limite est partagée par tous les utilisateurs pour garder le service gratuit. Revenez plus tard."
+            },
+            "THROTTLED": {
+                "title": "Trop de demandes d'affilée",
+                "hint": "Patientez un instant avant de relancer une génération."
+            },
+            "AI_DISABLED": {
+                "title": "Coach IA indisponible",
+                "hint": "Le service est temporairement coupé. Réessayez plus tard."
+            },
+            "NOT_ENOUGH_EXERCISES": {
+                "title": "Pas assez d'exercices pour ce choix",
+                "hint": "Essayez un autre objectif ou un autre niveau."
+            },
+            "AI_INVALID_OUTPUT": {
+                "title": "Le programme généré a été refusé",
+                "hint": "Il n'a pas passé nos contrôles de sécurité. Réessayez ; cette tentative compte dans votre quota."
+            },
+            "AI_OUTPUT_TRUNCATED": {
+                "title": "Le programme était trop long",
+                "hint": "Choisissez moins de séances par semaine ou moins de semaines."
+            },
+            "AI_PROVIDER_ERROR": {
+                "title": "Le service IA n'a pas répondu",
+                "hint": "Réessayez dans un instant ; cette tentative ne compte pas comme une génération."
+            },
+            "PROMPT_TOO_LARGE": {
+                "title": "Demande trop longue",
+                "hint": "Raccourcissez vos notes."
+            },
+            "unknown": {
+                "title": "Une erreur est survenue",
+                "hint": "Vérifiez votre connexion et réessayez."
+            }
+        },
+        "preview": {
+            "ai_badge": "Généré par IA",
+            "tokens": "{count, plural, one {# token} other {# tokens}}",
+            "tokens_detail": "{prompt} tokens de demande + {completion} tokens de réponse",
+            "rationale": "Le mot du coach",
+            "summary": "{sessions, plural, one {# séance} other {# séances}} par semaine pendant {weeks, plural, one {# semaine} other {# semaines}}, soit {total, plural, one {# séance} other {# séances}} au total. Les valeurs augmentent de semaine en semaine.",
+            "save": "Enregistrer dans mes programmes",
+            "saving": "Enregistrement…",
+            "saved": "Programme enregistré",
+            "draft_hint": "Pas encore enregistré : cet aperçu est conservé 24 heures.",
+            "expired": "Cet aperçu a expiré : générez un nouveau programme."
         }
     },
     "TrainingPage": {

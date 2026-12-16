@@ -31,19 +31,31 @@ function collectMessages(value: unknown): string[] {
 
 
 export async function parseErrorResponse(res: Response): Promise<string> {
+    return (await parseErrorBody(res)).message;
+}
+
+
+/** Translated message plus the raw body (e.g. the AI endpoints' stable `code`). */
+export async function parseErrorBody(res: Response): Promise<{ message: string; data: unknown }> {
     try {
         const data = await res.json();
-        return extractErrorMessage(data);
+        return { message: extractErrorMessage(data), data };
     } catch {
-        return `API Error ${res.status}`;
+        return { message: `API Error ${res.status}`, data: null };
     }
 }
 
 
 export class ApiError extends Error {
-    constructor(public status: number, message: string) {
+    /** Stable error code when the API sends one (`{"code": "...", "detail": "..."}`). */
+    public code?: string;
+
+    constructor(public status: number, message: string, public data: unknown = null) {
         super(message);
         this.name = "ApiError";
+        if (data && typeof data === "object" && typeof (data as { code?: unknown }).code === "string") {
+            this.code = (data as { code: string }).code;
+        }
     }
 }
 

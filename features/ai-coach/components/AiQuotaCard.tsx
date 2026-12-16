@@ -7,19 +7,19 @@ import { Tag } from "@/components/ui/tag";
 import { H3, P } from "@/components/ui/text";
 import { cn } from "@/lib/utils";
 import { AIQuotaType } from "@/types/api/ai";
-import { useAiQuota } from "@/features/ai-coach/hooks/useAiQuota";
 
 interface Props {
-    initialQuota: AIQuotaType | null;
+    quota: AIQuotaType | null;
+    /** The last refresh failed: the values shown may be out of date. */
+    stale?: boolean;
 }
 
 // Bar turns to the destructive colour once most of the daily budget is used.
 const WARNING_PERCENT = 90;
 
-export function AiQuotaCard({ initialQuota }: Props) {
+export function AiQuotaCard({ quota, stale = false }: Props) {
     const t = useTranslations("AiCoachPage.quota");
     const locale = useLocale();
-    const { quota, stale } = useAiQuota(initialQuota);
 
     if (!quota) {
         return (

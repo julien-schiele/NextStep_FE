@@ -44,5 +44,6 @@ export function useAiQuota(initialQuota: AIQuotaType | null) {
         };
     }, [refresh]);
 
-    return { quota, stale, refresh };
+    // setQuota: apply the quota returned by generate-program/ without another request.
+    return { quota, stale, refresh, setQuota };
 }

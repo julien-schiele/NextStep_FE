@@ -583,6 +583,12 @@ export interface components {
             /** Format: date-time */
             resets_at: string | null;
         };
+        /** @description Tokens of this generation (real usage reported by OpenAI). */
+        AIUsage: {
+            prompt_tokens: number;
+            completion_tokens: number;
+            total_tokens: number;
+        };
         /** @enum {unknown} */
         BlankEnum: "";
         ChangePassword: {
@@ -703,6 +709,7 @@ export interface components {
             /** Format: date-time */
             expires_at: string;
             program: components["schemas"]["AIProgramPreview"];
+            usage: components["schemas"]["AIUsage"];
             quota: components["schemas"]["AIQuota"];
         };
         /**

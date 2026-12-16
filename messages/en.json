@@ -115,6 +115,77 @@
                 "GLOBAL_DAILY_CAP_REACHED": "The AI coach has reached its daily limit. Please come back later.",
                 "USER_QUOTA_EXCEEDED": "You have used your AI quota for the last 24 hours."
             }
+        },
+        "form": {
+            "title": "Your coaching request",
+            "subtitle": "Tell the coach what you want; it builds a program from the exercises of the NextStep catalog.",
+            "goal": "Goal",
+            "level": "Fitness level",
+            "sessions_per_week": "Sessions per week",
+            "sessions_per_week_option": "{count, plural, one {# session per week} other {# sessions per week}}",
+            "weeks": "Duration",
+            "weeks_option": "{count, plural, one {# week} other {# weeks}}",
+            "notes": "Notes and constraints (optional)",
+            "notes_placeholder": "e.g. 30 minutes max, sensitive knees",
+            "notes_too_long": "200 characters maximum.",
+            "equipment": "No equipment needed: every exercise is bodyweight (a climbing gym only for climbing goals).",
+            "submit": "Generate my program",
+            "generating": "Generating…",
+            "generating_hint": "The coach is building your program, this can take up to 30 seconds."
+        },
+        "errors": {
+            "USER_QUOTA_EXCEEDED": {
+                "title": "Daily AI quota reached",
+                "hint": "Your quota frees up progressively over 24 hours: the card shows when. Saved programs stay available."
+            },
+            "GLOBAL_DAILY_CAP_REACHED": {
+                "title": "The AI coach is at capacity today",
+                "hint": "This limit is shared by all users to keep the service free. Please come back later."
+            },
+            "THROTTLED": {
+                "title": "Too many requests in a row",
+                "hint": "Wait a moment before generating again."
+            },
+            "AI_DISABLED": {
+                "title": "AI coach unavailable",
+                "hint": "The service is temporarily switched off. Please try again later."
+            },
+            "NOT_ENOUGH_EXERCISES": {
+                "title": "Not enough exercises for this choice",
+                "hint": "Try another goal or level."
+            },
+            "AI_INVALID_OUTPUT": {
+                "title": "The generated program was rejected",
+                "hint": "It didn't pass our safety checks. Try again; this attempt counts in your quota."
+            },
+            "AI_OUTPUT_TRUNCATED": {
+                "title": "The program was too long",
+                "hint": "Choose fewer sessions per week or fewer weeks."
+            },
+            "AI_PROVIDER_ERROR": {
+                "title": "The AI service didn't answer",
+                "hint": "Try again in a moment; this attempt doesn't count as a generation."
+            },
+            "PROMPT_TOO_LARGE": {
+                "title": "Request too long",
+                "hint": "Shorten your notes."
+            },
+            "unknown": {
+                "title": "Something went wrong",
+                "hint": "Check your connection and try again."
+            }
+        },
+        "preview": {
+            "ai_badge": "AI generated",
+            "tokens": "{count, plural, one {# token} other {# tokens}}",
+            "tokens_detail": "{prompt} request tokens + {completion} answer tokens",
+            "rationale": "Coach's rationale",
+            "summary": "{sessions, plural, one {# session} other {# sessions}} per week for {weeks, plural, one {# week} other {# weeks}}, {total, plural, one {# session} other {# sessions}} in total. Values increase week after week.",
+            "save": "Save to My Programs",
+            "saving": "Saving…",
+            "saved": "Program saved",
+            "draft_hint": "Not saved yet: this preview is kept for 24 hours.",
+            "expired": "This preview has expired: generate a new program."
         }
     },
     "TrainingPage": {
