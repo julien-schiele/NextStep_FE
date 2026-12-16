@@ -13,6 +13,7 @@ export function HeaderLinks({ t, className = "", onLinkClick }: {
             <Link href="/" onClick={onLinkClick} className={completeClassName}>{t("home")}</Link>
             <ProtectedLink href="/programs" onClick={onLinkClick} className={completeClassName}>{t("program")}</ProtectedLink>
             <ProtectedLink href="/dashboard" onClick={onLinkClick} className={completeClassName}>{t("dashboard")}</ProtectedLink>
+            <ProtectedLink href="/ai-coach" onClick={onLinkClick} className={completeClassName}>{t("ai_coach")}</ProtectedLink>
         </>
     );
 }

@@ -12,7 +12,8 @@
         "dashboard": "Panel",
         "sign_in": "Iniciar sesión",
         "edit": "Editar",
-        "logout": "Deconnexion"
+        "logout": "Deconnexion",
+        "ai_coach": "Coach IA"
     },
     "Footer": {
         "demo_only": "Solo demo",
@@ -94,6 +95,27 @@
         "no_historic_yet": "Aún no has completado ningún programa.",
         "completed": "Completado",
         "motivation": "¿Listo para tu próximo entrenamiento?"
+    },
+    "AiCoachPage": {
+        "title": "Coach IA",
+        "subtitle": "Genera un entrenamiento con el peso corporal adaptado a tu objetivo y nivel. Las generaciones están limitadas cada día para que el servicio siga siendo gratuito.",
+        "quota": {
+            "title": "Tu cuota de IA",
+            "available": "Disponible",
+            "blocked": "No disponible",
+            "generations_remaining": "{count, plural, =0 {generaciones restantes hoy} one {generación restante hoy} other {generaciones restantes hoy}}",
+            "tokens": "Tokens usados (últimas 24 h)",
+            "tokens_percent": "{percent} % de tu presupuesto diario",
+            "resets_at": "Tu uso más antiguo se libera el",
+            "window": "Las cuotas se calculan en una ventana móvil de 24 horas.",
+            "stale": "No se pudo actualizar la cuota, puede estar desactualizada.",
+            "unavailable": "No se puede cargar tu cuota de IA en este momento. Inténtalo más tarde.",
+            "blocking": {
+                "AI_DISABLED": "El coach IA no está disponible temporalmente.",
+                "GLOBAL_DAILY_CAP_REACHED": "El coach IA ha alcanzado su límite diario. Vuelve más tarde.",
+                "USER_QUOTA_EXCEEDED": "Has usado tu cuota de IA de las últimas 24 horas."
+            }
+        }
     },
     "TrainingPage": {
         "header_motivation": "¡Vamos!",

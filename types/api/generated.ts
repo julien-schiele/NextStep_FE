@@ -4,6 +4,57 @@
  */
 
 export interface paths {
+    "/api/ai/generate-program/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Generate a workout and keep it as a draft; nothing is added to the user's programs. */
+        post: operations["ai_generate_program_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ai/quota/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Current user's rolling-24h usage. Not throttled, writes nothing, no model call. */
+        get: operations["ai_quota_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ai/save-program/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Persist one of the user's drafts as a private program. Idempotent, not throttled. */
+        post: operations["ai_save_program_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/change-password/": {
         parameters: {
             query?: never;
@@ -44,12 +95,12 @@ export interface paths {
             cookie?: never;
         };
         get: operations["exercises_retrieve"];
-        put: operations["exercises_update"];
+        put?: never;
         post?: never;
-        delete: operations["exercises_destroy"];
+        delete?: never;
         options?: never;
         head?: never;
-        patch: operations["exercises_partial_update"];
+        patch?: never;
         trace?: never;
     };
     "/api/exercises/filters/": {
@@ -125,12 +176,12 @@ export interface paths {
             cookie?: never;
         };
         get: operations["programs_retrieve"];
-        put: operations["programs_update"];
+        put?: never;
         post?: never;
-        delete: operations["programs_destroy"];
+        delete?: never;
         options?: never;
         head?: never;
-        patch: operations["programs_partial_update"];
+        patch?: never;
         trace?: never;
     };
     "/api/programs/filters/": {
@@ -474,11 +525,11 @@ export interface paths {
             cookie?: never;
         };
         /** @description Retrieve the current authenticated user */
-        get: operations["users_me_retrieve"];
+        get: operations["users_current_retrieve"];
         put?: never;
         post?: never;
         /** @description Retrieve the current authenticated user */
-        delete: operations["users_me_destroy"];
+        delete: operations["users_current_destroy"];
         options?: never;
         head?: never;
         patch?: never;
@@ -488,6 +539,50 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * @description * `AI_DISABLED` - AI coach disabled
+         *     * `GLOBAL_DAILY_CAP_REACHED` - Daily limit of the AI coach reached
+         *     * `USER_QUOTA_EXCEEDED` - Your daily quota is used up
+         * @enum {string}
+         */
+        AIBlockingReasonEnum: "AI_DISABLED" | "GLOBAL_DAILY_CAP_REACHED" | "USER_QUOTA_EXCEEDED";
+        AIError: {
+            code: string;
+            detail: string;
+            /**
+             * Format: uuid
+             * @description Only with DRAFT_ALREADY_SAVED
+             */
+            program_id?: string;
+        };
+        /**
+         * @description The unsaved generated program, in the same shape as GET /api/programs/{id}/ (content
+         *     expanded by ProgramService.compute_preview), so the frontend reuses its components.
+         */
+        AIProgramPreview: {
+            /** @description Translated field (django-parler) */
+            name: string;
+            /** @description Translated field (django-parler) */
+            description: string;
+            realistic_if?: string[];
+            not_realistic_if?: string[];
+            readonly focus: components["schemas"]["FocusEnum"];
+            readonly level: components["schemas"]["LevelEnum"];
+            /** @description Duration of program in days */
+            readonly duration_days: number;
+            readonly focus_axes: components["schemas"]["FocusAxisEnum"][];
+            readonly content: components["schemas"]["ProgramDetailContent"];
+        };
+        AIQuota: {
+            tokens_used: number;
+            tokens_limit: number;
+            generations_used: number;
+            generations_limit: number;
+            can_generate: boolean;
+            blocking_reason: (components["schemas"]["AIBlockingReasonEnum"] | components["schemas"]["NullEnum"]) | null;
+            /** Format: date-time */
+            resets_at: string | null;
+        };
         /** @enum {unknown} */
         BlankEnum: "";
         ChangePassword: {
@@ -507,10 +602,13 @@ export interface components {
         Exercise: {
             /** @description Slugified version of the English name, auto-generated */
             readonly slug: string;
-            /** @description Translated field (django-parler) */
-            name: string;
-            /** @description Translated field (django-parler) */
-            description: string;
+            readonly name: string;
+            readonly description: string;
+            translations: {
+                [key: string]: {
+                    [key: string]: string;
+                };
+            };
             /**
              * @description Does this exercise count by repetitions or seconds?
              *
@@ -519,6 +617,10 @@ export interface components {
              */
             resolution?: components["schemas"]["ResolutionEnum"];
             practice_zone?: components["schemas"]["PracticeZoneEnum"];
+            /** @description Program focuses this exercise fits. */
+            goals?: components["schemas"]["FocusEnum"][];
+            /** @description Levels this exercise suits. */
+            levels?: components["schemas"]["LevelEnum"][];
             /** Format: uri */
             image?: string | null;
             /** Format: uri */
@@ -587,6 +689,22 @@ export interface components {
             value: components["schemas"]["FocusEnum"];
             label: string;
         };
+        GenerateProgramRequest: {
+            goal: components["schemas"]["FocusEnum"];
+            level: components["schemas"]["LevelEnum"];
+            sessions_per_cycle: number;
+            cycles: number;
+            /** @default  */
+            notes: string;
+        };
+        GenerateProgramResponse: {
+            /** Format: uuid */
+            draft_id: string;
+            /** Format: date-time */
+            expires_at: string;
+            program: components["schemas"]["AIProgramPreview"];
+            quota: components["schemas"]["AIQuota"];
+        };
         /**
          * @description * `beginner` - Beginner
          *     * `intermediate` - Intermediate
@@ -617,56 +735,6 @@ export interface components {
         };
         PasswordResetResponse: {
             message: string;
-        };
-        PatchedExercise: {
-            /** @description Slugified version of the English name, auto-generated */
-            readonly slug?: string;
-            /** @description Translated field (django-parler) */
-            name?: string;
-            /** @description Translated field (django-parler) */
-            description?: string;
-            /**
-             * @description Does this exercise count by repetitions or seconds?
-             *
-             *     * `repetition` - Repetition
-             *     * `duration` - Duration
-             */
-            resolution?: components["schemas"]["ResolutionEnum"];
-            practice_zone?: components["schemas"]["PracticeZoneEnum"];
-            /** Format: uri */
-            image?: string | null;
-            /** Format: uri */
-            gif?: string | null;
-            /** Format: uri */
-            video?: string | null;
-            /** Format: date-time */
-            readonly created_at?: string;
-            /** Format: date-time */
-            readonly updated_at?: string;
-        };
-        PatchedProgram: {
-            /** Format: uuid */
-            readonly id?: string;
-            /** @description Slugified version of the English name, auto-generated */
-            readonly slug?: string;
-            /** @description Translated field (django-parler) */
-            name?: string;
-            /** @description Translated field (django-parler) */
-            description?: string;
-            realistic_if?: string[];
-            not_realistic_if?: string[];
-            focus?: components["schemas"]["FocusEnum"];
-            level?: components["schemas"]["LevelEnum"];
-            /** @description Duration of program in days */
-            duration_days?: number;
-            is_public?: boolean;
-            content?: unknown;
-            focus_axes?: components["schemas"]["FocusAxisEnum"][];
-            cycle_rhythm?: unknown;
-            /** Format: date-time */
-            readonly created_at?: string;
-            /** Format: date-time */
-            readonly updated_at?: string;
         };
         PatchedUserProgram: {
             /** Format: uuid */
@@ -713,7 +781,7 @@ export interface components {
             /** @description Translated field (django-parler) */
             name: string;
             /** @description Translated field (django-parler) */
-            description: string;
+            description?: string;
             realistic_if?: string[];
             not_realistic_if?: string[];
             focus?: components["schemas"]["FocusEnum"];
@@ -743,6 +811,7 @@ export interface components {
             /** @description Duration of program in days */
             duration_days?: number;
             focus_axes?: components["schemas"]["FocusAxisEnum"][];
+            readonly source: components["schemas"]["ProgramSourceEnum"];
             readonly content: components["schemas"]["ProgramDetailContent"];
             /** Format: date-time */
             readonly created_at: string;
@@ -771,7 +840,14 @@ export interface components {
             focus?: components["schemas"]["FocusEnum"];
             /** @description Duration of program in days */
             duration_days?: number;
+            readonly source: components["schemas"]["ProgramSourceEnum"];
         };
+        /**
+         * @description * `catalog` - Catalog
+         *     * `ai` - AI generated
+         * @enum {string}
+         */
+        ProgramSourceEnum: "catalog" | "ai";
         /**
          * @description * `too_easy` - Too Easy
          *     * `ok` - OK
@@ -788,6 +864,15 @@ export interface components {
         ResolutionFilter: {
             value: components["schemas"]["ResolutionEnum"];
             label: string;
+        };
+        SaveProgramRequest: {
+            /** Format: uuid */
+            draft_id: string;
+            name?: string;
+        };
+        SaveProgramResponse: {
+            /** Format: uuid */
+            program_id: string;
         };
         Session: {
             session: number;
@@ -901,6 +986,171 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    ai_generate_program_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GenerateProgramRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["GenerateProgramRequest"];
+                "multipart/form-data": components["schemas"]["GenerateProgramRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GenerateProgramResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AIError"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AIError"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AIError"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AIError"];
+                };
+            };
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AIError"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AIError"];
+                };
+            };
+        };
+    };
+    ai_quota_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AIQuota"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AIError"];
+                };
+            };
+        };
+    };
+    ai_save_program_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveProgramRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["SaveProgramRequest"];
+                "multipart/form-data": components["schemas"]["SaveProgramRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SaveProgramResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AIError"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AIError"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AIError"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AIError"];
+                };
+            };
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AIError"];
+                };
+            };
+        };
+    };
     change_password_create: {
         parameters: {
             query?: never;
@@ -997,83 +1247,6 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Exercise"];
-                };
-            };
-        };
-    };
-    exercises_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description A UUID string identifying this exercise. */
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["Exercise"];
-                "application/x-www-form-urlencoded": components["schemas"]["Exercise"];
-                "multipart/form-data": components["schemas"]["Exercise"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Exercise"];
-                };
-            };
-        };
-    };
-    exercises_destroy: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description A UUID string identifying this exercise. */
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No response body */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    exercises_partial_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description A UUID string identifying this exercise. */
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["PatchedExercise"];
-                "application/x-www-form-urlencoded": components["schemas"]["PatchedExercise"];
-                "multipart/form-data": components["schemas"]["PatchedExercise"];
-            };
-        };
         responses: {
             200: {
                 headers: {
@@ -1252,83 +1425,6 @@ export interface operations {
             };
         };
     };
-    programs_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description A UUID string identifying this program. */
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["Program"];
-                "application/x-www-form-urlencoded": components["schemas"]["Program"];
-                "multipart/form-data": components["schemas"]["Program"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Program"];
-                };
-            };
-        };
-    };
-    programs_destroy: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description A UUID string identifying this program. */
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No response body */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    programs_partial_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description A UUID string identifying this program. */
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["PatchedProgram"];
-                "application/x-www-form-urlencoded": components["schemas"]["PatchedProgram"];
-                "multipart/form-data": components["schemas"]["PatchedProgram"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Program"];
-                };
-            };
-        };
-    };
     programs_filters_retrieve: {
         parameters: {
             query?: never;
@@ -1454,7 +1550,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description JWT tokens + HttpOnly refresh_token cookie */
+            /** @description JWT tokens + HttpOnly refresh token cookie */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -1816,7 +1912,7 @@ export interface operations {
             };
         };
     };
-    users_me_retrieve: {
+    users_current_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -1835,7 +1931,7 @@ export interface operations {
             };
         };
     };
-    users_me_destroy: {
+    users_current_destroy: {
         parameters: {
             query?: never;
             header?: never;

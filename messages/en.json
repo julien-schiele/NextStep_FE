@@ -12,7 +12,8 @@
         "dashboard": "Dashboard",
         "sign_in": "Sign In",
         "edit": "Edit",
-        "logout": "Logout"
+        "logout": "Logout",
+        "ai_coach": "AI Coach"
     },
     "Footer": {
         "demo_only": "Demo only",
@@ -94,6 +95,27 @@
         "no_historic_yet": "You haven't completed any programs yet.",
         "completed": "Completed",
         "motivation": "Ready for your next workout?"
+    },
+    "AiCoachPage": {
+        "title": "AI Coach",
+        "subtitle": "Generate a bodyweight workout tailored to your goal and level. Generations are limited each day to keep the service free.",
+        "quota": {
+            "title": "Your AI quota",
+            "available": "Available",
+            "blocked": "Unavailable",
+            "generations_remaining": "{count, plural, =0 {generations left today} one {generation left today} other {generations left today}}",
+            "tokens": "Tokens used (last 24h)",
+            "tokens_percent": "{percent}% of your daily budget",
+            "resets_at": "Your oldest usage frees up on",
+            "window": "Quotas are counted over a rolling 24-hour window.",
+            "stale": "Couldn't refresh the quota, it may be out of date.",
+            "unavailable": "Your AI quota can't be loaded right now. Please try again later.",
+            "blocking": {
+                "AI_DISABLED": "The AI coach is temporarily unavailable.",
+                "GLOBAL_DAILY_CAP_REACHED": "The AI coach has reached its daily limit. Please come back later.",
+                "USER_QUOTA_EXCEEDED": "You have used your AI quota for the last 24 hours."
+            }
+        }
     },
     "TrainingPage": {
         "header_motivation": "Let's go !",

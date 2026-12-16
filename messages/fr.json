@@ -12,7 +12,8 @@
         "dashboard": "Tableau de bord",
         "sign_in": "Se connecter",
         "edit": "Editer",
-        "logout": "Deconnexion"
+        "logout": "Deconnexion",
+        "ai_coach": "Coach IA"
     },
     "Footer": {
         "demo_only": "Démo uniquement",
@@ -94,6 +95,27 @@
         "no_historic_yet": "Vous n'avez encore terminé aucun programme.",
         "completed": "Terminé",
         "motivation": "Prêt(e) pour votre prochain entraînement ?"
+    },
+    "AiCoachPage": {
+        "title": "Coach IA",
+        "subtitle": "Générez un entraînement au poids du corps adapté à votre objectif et à votre niveau. Le nombre de générations est limité chaque jour pour que le service reste gratuit.",
+        "quota": {
+            "title": "Votre quota IA",
+            "available": "Disponible",
+            "blocked": "Indisponible",
+            "generations_remaining": "{count, plural, =0 {génération restante aujourd'hui} one {génération restante aujourd'hui} other {générations restantes aujourd'hui}}",
+            "tokens": "Tokens utilisés (24 dernières heures)",
+            "tokens_percent": "{percent} % de votre budget quotidien",
+            "resets_at": "Votre plus ancienne utilisation se libère le",
+            "window": "Les quotas sont calculés sur une fenêtre glissante de 24 heures.",
+            "stale": "Impossible de rafraîchir le quota, il n'est peut-être plus à jour.",
+            "unavailable": "Votre quota IA ne peut pas être chargé pour le moment. Réessayez plus tard.",
+            "blocking": {
+                "AI_DISABLED": "Le coach IA est temporairement indisponible.",
+                "GLOBAL_DAILY_CAP_REACHED": "Le coach IA a atteint sa limite du jour. Revenez plus tard.",
+                "USER_QUOTA_EXCEEDED": "Vous avez utilisé votre quota IA des dernières 24 heures."
+            }
+        }
     },
     "TrainingPage": {
         "header_motivation": "C’est parti !",
