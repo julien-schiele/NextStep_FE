@@ -188,7 +188,8 @@
             "saved": "Programme enregistré",
             "draft_hint": "Pas encore enregistré : cet aperçu est conservé 24 heures.",
             "expired": "Cet aperçu a expiré : générez un nouveau programme."
-        }
+        },
+        "disclaimer": "Les programmes générés sont des suggestions, pas un avis professionnel sportif ou médical. Écoutez votre corps et arrêtez en cas de douleur."
     },
     "TrainingPage": {
         "header_motivation": "C’est parti !",

@@ -188,7 +188,8 @@
             "saved": "Program saved",
             "draft_hint": "Not saved yet: this preview is kept for 24 hours.",
             "expired": "This preview has expired: generate a new program."
-        }
+        },
+        "disclaimer": "Generated programs are suggestions, not professional fitness or medical advice. Listen to your body and stop if you feel pain."
     },
     "TrainingPage": {
         "header_motivation": "Let's go !",

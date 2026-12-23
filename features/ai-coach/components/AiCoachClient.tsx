@@ -64,6 +64,7 @@ export function AiCoachClient({ initialQuota, filters }: Props) {
                         onSubmit={generate}
                     />
                     {error && <AiGenerationError error={error} />}
+                    <P className="text-xs text-muted-foreground">{t("disclaimer")}</P>
                 </div>
                 <AiQuotaCard quota={quota} stale={stale} />
             </div>

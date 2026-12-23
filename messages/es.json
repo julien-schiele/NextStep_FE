@@ -188,7 +188,8 @@
             "saved": "Programa guardado",
             "draft_hint": "Aún no guardado: esta vista previa se conserva 24 horas.",
             "expired": "Esta vista previa ha caducado: genera un nuevo programa."
-        }
+        },
+        "disclaimer": "Los programas generados son sugerencias, no un consejo profesional deportivo ni médico. Escucha a tu cuerpo y detente si sientes dolor."
     },
     "TrainingPage": {
         "header_motivation": "¡Vamos!",
