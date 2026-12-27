@@ -39,14 +39,17 @@ export async function fetchFromServer<T>(
             cache: "no-store",
         });
 
-        if (!refreshRes.ok) {
-            throw new ApiError(refreshRes.status, await parseErrorResponse(refreshRes));
+        if (refreshRes.ok) {
+            const data = await refreshRes.json();
+            if (!data?.access) throw new ApiError(401, "Invalid refresh response");
+            accessToken = data.access;
+            res = await makeRequest(accessToken);
+        } else if (accessToken) {
+            // Session expired: the stale token makes even public endpoints answer 401.
+            // Retry anonymously: public endpoints work, protected ones still return 401
+            // (and protectedPage redirects to login).
+            res = await makeRequest();
         }
-
-        const data = await refreshRes.json();
-        if (!data?.access) throw new ApiError(401, "Invalid refresh response");
-        accessToken = data.access;
-        res = await makeRequest(accessToken);
     }
 
     if (!res.ok) {
