@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ReactNode } from "react";
 import "./globals.css";
-import { ThemeProvider as NextThemesProvider } from 'next-themes';
+import { getLocale } from "next-intl/server";
+import { ThemeProvider } from "@/components/layout/ThemeProvider";
 
 export const metadata: Metadata = {
     title: "NextStep",
@@ -9,17 +10,13 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
+    // Locale resolved by the next-intl proxy from the URL (/en, /fr, /es)
+    const locale = await getLocale();
+
     return (
-        <html lang='fr' suppressHydrationWarning>
+        <html lang={locale} suppressHydrationWarning>
             <body className="flex flex-col min-h-screen overscroll-none">
-                <NextThemesProvider
-                    attribute="class"
-                    defaultTheme="system"
-                    enableSystem
-                    disableTransitionOnChange
-                >
-                    {children}
-                </NextThemesProvider>
+                <ThemeProvider>{children}</ThemeProvider>
             </body>
         </html>
     );
