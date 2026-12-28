@@ -1,7 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { H3, UL, LI } from "@/components/ui/text";
 import { ProgramDetailType } from "@/types/api/programs/index";
-import { getTranslations } from "next-intl/server";
+import { useTranslations } from "next-intl";
 
 
 interface ProgramRealisticSectionProps {
@@ -10,8 +10,8 @@ interface ProgramRealisticSectionProps {
 }
 
 
-export async function ProgramRealisticSection({ realistic, notRealistic }: ProgramRealisticSectionProps) {
-    const t = await getTranslations("ProgramDetailPage")
+export function ProgramRealisticSection({ realistic, notRealistic }: ProgramRealisticSectionProps) {
+    const t = useTranslations("ProgramDetailPage")
 
     return (
         <div className="grid md:grid-cols-2 gap-4 md:gap-8 overflow-x-hidden">

@@ -1,5 +1,5 @@
 import { H2 } from "@/components/ui/text";
-import { getTranslations } from "next-intl/server";
+import { useTranslations } from "next-intl";
 import { SessionCard } from "./SessionCard";
 import { CycleType } from "@/types/api/programs";
 
@@ -8,10 +8,10 @@ interface ProgramSessionsTimelineProps {
     cycles: CycleType[];
 }
 
-export async function ProgramSessionsTimeline({
+export function ProgramSessionsTimeline({
     cycles,
 }: ProgramSessionsTimelineProps) {
-    const t = await getTranslations("ProgramDetailPage");
+    const t = useTranslations("ProgramDetailPage");
     const sessions = cycles.flatMap((cycle) => cycle.sessions);
 
     return (

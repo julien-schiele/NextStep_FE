@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { useTranslations } from "next-intl";
 import { IoMdArrowForward } from "react-icons/io";
 import { Card } from "@/components/ui/card";
 import { Fragment } from "react";
@@ -12,12 +12,12 @@ interface SessionCardProps {
     className?: string;
 }
 
-export async function SessionCard({
+export function SessionCard({
     session,
     sequences,
     className = "",
 }: SessionCardProps) {
-    const t = await getTranslations("ProgramDetailPage");
+    const t = useTranslations("ProgramDetailPage");
 
     return (
         <Card className={className}>

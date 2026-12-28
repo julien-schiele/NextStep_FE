@@ -1,5 +1,5 @@
 // lib/api/client.ts
-import { ApiError, buildHeaders, parseErrorResponse } from "./core";
+import { ApiError, buildHeaders, parseErrorBody, parseErrorResponse } from "./core";
 
 let accessToken: string | null = null;
 
@@ -61,7 +61,8 @@ export async function fetchFromClient<T>(
     }
 
     if (!res.ok) {
-        throw new ApiError(res.status, await parseErrorResponse(res));
+        const { message, data } = await parseErrorBody(res);
+        throw new ApiError(res.status, message, data);
     }
 
     if (res.status === 204) return {} as T;
