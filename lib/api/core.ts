@@ -11,27 +11,51 @@ export function extractErrorMessage(data: unknown): string {
         if (typeof obj.detail === "string") return obj.detail;
         if (typeof obj.message === "string") return obj.message;
         if (typeof obj.error === "string") return obj.error;
-        return JSON.stringify(data);
+
+        // DRF validation errors: {"field": ["msg"], "non_field_errors": ["msg"], "nested": {"sub": ["msg"]}}
+        // Field names are API keys (not translated), so only the already-translated messages are shown.
+        const messages = collectMessages(obj);
+        if (messages.length > 0) return messages.join(" ");
     }
 
     return "Une erreur est survenue";
 }
 
 
+function collectMessages(value: unknown): string[] {
+    if (typeof value === "string") return [value];
+    if (Array.isArray(value)) return value.flatMap(collectMessages);
+    if (value && typeof value === "object") return Object.values(value).flatMap(collectMessages);
+    return [];
+}
+
+
 export async function parseErrorResponse(res: Response): Promise<string> {
+    return (await parseErrorBody(res)).message;
+}
+
+
+/** Translated message plus the raw body (e.g. the AI endpoints' stable `code`). */
+export async function parseErrorBody(res: Response): Promise<{ message: string; data: unknown }> {
     try {
         const data = await res.json();
-        return extractErrorMessage(data);
+        return { message: extractErrorMessage(data), data };
     } catch {
-        return `API Error ${res.status}`;
+        return { message: `API Error ${res.status}`, data: null };
     }
 }
 
 
 export class ApiError extends Error {
-    constructor(public status: number, message: string) {
+    /** Stable error code when the API sends one (`{"code": "...", "detail": "..."}`). */
+    public code?: string;
+
+    constructor(public status: number, message: string, public data: unknown = null) {
         super(message);
         this.name = "ApiError";
+        if (data && typeof data === "object" && typeof (data as { code?: unknown }).code === "string") {
+            this.code = (data as { code: string }).code;
+        }
     }
 }
 

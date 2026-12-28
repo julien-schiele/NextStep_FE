@@ -8,17 +8,10 @@ import { Container } from "@/components/layout/Container";
 export default async function Footer() {
     const t = await getTranslations("Footer");
 
-    const policy: PrivacyPolicyType = await fetchFromServer(`/privacy/`, "GET");
+    // The footer is on every page: a failed request must not break the page.
+    const policy = await fetchFromServer<PrivacyPolicyType>("/privacy/").catch(() => null);
 
-    if (!policy) {
-        return (
-            <footer className="sticky bottom-0 md:fixed bottom-0 bg-accent flex w-full h-20 md:h-14 items-center justify-center">
-                <small>Loading...</small>
-            </footer>
-        );
-    }
-
-    const cleanText = policy.short_text
+    const cleanText = policy?.short_text
         ?.replace(/^<p>/, "")
         .replace(/<\/p>$/, "");
 
@@ -28,8 +21,8 @@ export default async function Footer() {
                 {/* Disclaimer */}
                 <span>
                     ⚠️{" "}
-                    <span className="font-medium text-foreground">{t("demo_only")}</span>{" "}
-                    - {cleanText}
+                    <span className="font-medium text-foreground">{t("demo_only")}</span>
+                    {cleanText && <> - {cleanText}</>}
                 </span>
 
                 {/* Legal links */}
