@@ -11,8 +11,6 @@ wait_for_django() {
 
 if [ "$1" = "start" ]; then
     wait_for_django
-    echo "Generating TypeScript types..."
-    yarn generate:types
     echo "Starting Next.js frontend..."
     exec env HOSTNAME=0.0.0.0 node server.js
 else
