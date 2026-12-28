@@ -12,7 +12,7 @@ COPY . .
 # never sees the container environment. They must be defined here, before `yarn build`.
 ENV NEXT_PUBLIC_API_URL=https://nextstep.julien-schiele.dev/api
 
-# Build without generate:types — types will be generated at runtime
+# API types are committed (types/api/generated.ts), so the build needs no schema
 RUN yarn build
 
 # ── Production image ──────────────────────────────────────────────────────────
